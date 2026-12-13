@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -28,7 +29,9 @@ std::vector<std::string> g_shader_store_seeding;
 
 class NfsrunApp final : public rex::app::TitleApp {
  public:
-  NfsrunApp() : TitleApp("nfsrun", kPPCImageConfig) { nfsrun::PreferSynchronousShaderCompilation(); }
+  NfsrunApp() : TitleApp("nfsrun", kPPCImageConfig) {
+    nfsrun::ConfigureShaders(background_shaders::Enabled(nfsrun::kBackgroundByDefault));
+  }
 
  protected:
   rex::Result<void> OnTitleLaunch(rex::kernel::TitleRuntime& title) override {
